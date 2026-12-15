@@ -30,6 +30,10 @@ GLYPHS_5X7: Dict[str, Tuple[str, ...]] = {
     "G": ("01110", "10001", "10000", "10111", "10001", "10001", "01110"),
     "I": ("11111", "00100", "00100", "00100", "00100", "00100", "11111"),
     "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
+    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "W": ("10001", "10001", "10001", "10101", "10101", "11011", "10001"),
 }
 
 THEMES: Dict[str, Dict[str, object]] = {
@@ -282,7 +286,7 @@ def render_header(
 def render_hero(theme: Dict[str, object], dark_mode: bool, pixels: Sequence[Tuple[int, int, Tuple[int, int, int]]]) -> str:
     """Generate animated hero SVG with pixel-by-pixel name and pixelated portrait."""
     width, height = 860, 356
-    cols, rows, active_name = build_name_matrix("TMK69545")
+    cols, rows, active_name = build_name_matrix("UNKNOWN")
     active_set = set(active_name)
 
     styles = f"""
@@ -340,7 +344,7 @@ def render_hero(theme: Dict[str, object], dark_mode: bool, pixels: Sequence[Tupl
     lines.extend([
         f'  <text x="34" y="182" class="mono hero-line" style="animation-delay:0.6s" font-size="12.5" fill="{theme["commit_hash"]}">$ whoami --builder</text>',
         f'  <rect x="176" y="171" width="7" height="13" rx="1" fill="{theme["accent"]}" class="cursor"/>',
-        f'  <text x="34" y="212" class="sans hero-line" style="animation-delay:0.85s" font-size="21" font-weight="700" fill="{theme["text"]}">Addox Dev  ·  AI, Web &amp; Android Systems</text>',
+        f'  <text x="34" y="212" class="sans hero-line" style="animation-delay:0.85s" font-size="21" font-weight="700" fill="{theme["text"]}">unknown  ·  AI, Web &amp; Android Systems</text>',
         f'  <text x="34" y="240" class="sans hero-line" style="animation-delay:1.05s" font-size="13.5" fill="{theme["muted"]}">Shipping generative 3D/AI video studios, self-hosted email infra,</text>',
         f'  <text x="34" y="260" class="sans hero-line" style="animation-delay:1.2s" font-size="13.5" fill="{theme["muted"]}">and low-level Binder IPC / KernelSU tools for Nothing CMF Phone 2 Pro.</text>',
     ])
